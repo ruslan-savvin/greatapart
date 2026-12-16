@@ -5,7 +5,7 @@
 /**
  * invoices
 DROP TRIGGER tr_invoices_before_insert;
-CREATE DEFINER=`greatapart`@`localhost` TRIGGER `tr_invoices_before_insert` BEFORE INSERT ON `invoices` FOR EACH ROW BEGIN
+CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_invoices_before_insert` BEFORE INSERT ON `invoices` FOR EACH ROW BEGIN
                 
             SELECT id INTO @baseCode FROM currencies WHERE baseForCalculations = 1 LIMIT 1;
             SELECT baseCurrencyExchangeRates INTO @currentRate FROM currencies WHERE id = NEW.currencyId LIMIT 1;
@@ -19,7 +19,7 @@ CREATE DEFINER=`greatapart`@`localhost` TRIGGER `tr_invoices_before_insert` BEFO
  */
 /**
  * bookings
- CREATE DEFINER=`greatapart`@`localhost` TRIGGER `tr_bookings_before_insert` BEFORE INSERT ON `bookings` FOR EACH ROW BEGIN
+ CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_bookings_before_insert` BEFORE INSERT ON `bookings` FOR EACH ROW BEGIN
                 
             SELECT id INTO @baseCode FROM currencies WHERE baseForCalculations = 1 LIMIT 1;
             SELECT baseCurrencyExchangeRates INTO @currentRate FROM currencies WHERE id = NEW.currencyId LIMIT 1;
@@ -38,7 +38,7 @@ CREATE DEFINER=`greatapart`@`localhost` TRIGGER `tr_invoices_before_insert` BEFO
 /**
  * bookings
  DROP TRIGGER tr_bookings_before_update;
-CREATE DEFINER=`greatapart`@`localhost` TRIGGER `tr_bookings_before_update` BEFORE UPDATE ON `bookings` FOR EACH ROW BEGIN
+CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_bookings_before_update` BEFORE UPDATE ON `bookings` FOR EACH ROW BEGIN
             IF (NEW.currencyId <> OLD.currencyId OR NEW.amount <> OLD.amount) THEN
                 SELECT id INTO @baseCode FROM currencies WHERE baseForCalculations = 1 LIMIT 1;
                 SELECT baseCurrencyExchangeRates INTO @currentRate FROM currencies WHERE id = NEW.currencyId LIMIT 1;
@@ -53,7 +53,7 @@ CREATE DEFINER=`greatapart`@`localhost` TRIGGER `tr_bookings_before_update` BEFO
 /**
  * bookings
  DROP TRIGGER tr_bookings_price_change;
-CREATE DEFINER=`greatapart`@`localhost` TRIGGER `tr_bookings_price_change` BEFORE UPDATE ON `bookings` FOR EACH ROW BEGIN
+CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_bookings_price_change` BEFORE UPDATE ON `bookings` FOR EACH ROW BEGIN
                 IF OLD.baseAmount <> NEW.baseAmount THEN
                     SET NEW.balance_to_pay = NEW.baseAmount - (NEW.total_paid + NEW.total_held);
                 END IF;
@@ -71,7 +71,7 @@ use App\Templates\TemplateInvoice;
 wget -O chrome.deb "https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb"
 sudo apt-get install -y ./chrome.deb
 rm -f chrome.deb
-cd /var/www/greatapart
+cd /var/www/siteName
 composer require chrome-php/chrome
 composer remove mpdf/mpdf*/
 use HeadlessChromium\BrowserFactory;

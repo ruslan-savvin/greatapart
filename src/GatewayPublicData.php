@@ -20,7 +20,7 @@ try {
     $data = json_decode(file_get_contents('php://input'), true);
     // Check if the script is running via CLI and an argument is provided
     if (php_sapi_name() === 'cli' && isset($argv[1])) {
-        //  0 21 * * * cd /var/www/greatapart && /usr/bin/php -d output_buffering=4096 /var/www/greatapart/src/GatewayPublicData.php "user/scheduled" >/dev/null 2>&1
+        //  0 21 * * * cd /var/www/siteName && /usr/bin/php -d output_buffering=4096 /var/www/siteName/src/GatewayPublicData.php "user/scheduled" >/dev/null 2>&1
         $_GET['action'] = $argv[1];
     }
     $action = "";

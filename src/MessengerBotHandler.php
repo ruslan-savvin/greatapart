@@ -84,7 +84,7 @@ class MessengerBotHandler
 
     public function telegramCallback(array $data)
     {
-        //https://t.me/Great_Apart_bot?start=code
+        //https://t.me/bot_Name?start=code
         $token = $data['message']['chat']['id'] ?? $data['callback_query']['message']['chat']['id'] ?? null;
         if (!$token) {
             return;
@@ -114,7 +114,7 @@ class MessengerBotHandler
 
     public function viberCallback(array $data)
     {
-        //viber://pa?chatURI=greatapart&context=code
+        //viber://pa?chatURI=siteName&context=code
 
         $token = $data['sender']['id'] ?? $data['user']['id'] ?? null;
         if (!$token) {
