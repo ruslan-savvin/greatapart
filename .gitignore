@@ -1,0 +1,13 @@
+/vendor/
+.env
+/config/*
+!/config/.gitkeep
+/log/*
+!/log/.gitkeep
+/images/gallery/*
+!/images/gallery/.gitkeep
+/images/favicon/*
+!/images/favicon/.gitkeep
+/images/3D/
+/public/tempViber/*
+/public/image/*

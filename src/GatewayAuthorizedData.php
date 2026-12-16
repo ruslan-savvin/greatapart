@@ -1,0 +1,59 @@
+<?php
+
+namespace App;
+
+require_once __DIR__ . '/../vendor/autoload.php';
+$dotenv = \Dotenv\Dotenv::createImmutable(dirname(__DIR__));
+$dotenv->safeLoad();
+
+set_error_handler(function ($errno, $errstr, $errfile, $errline) {
+    if (!(error_reporting() & $errno)) {
+        return;
+    }
+    throw new \ErrorException($errstr, 0, $errno, $errfile, $errline);
+});
+
+
+try {
+    DataProvider::getInstance()->begin();
+    (new Authorization())->checkSession(false);
+    $data = json_decode(file_get_contents('php://input'), true) ?? $_POST;
+    $action = $data["action"];
+    $routes = [
+        "site/downloadExchangeRates" => fn() => (new WayForPay())->getRate(),
+        "reference/authorization/fetch"   => fn() => (new DataProcessor())->referenceAuthorizationFetch($data),
+        "log/fetch"                      => fn() => (new DataProcessor())->logFetch($data),
+        "reference/authorization/save"    => fn() => (new DataProcessor())->referenceAuthorizationSave($data),
+        "image/authorization/save"        => fn() => (new DataProcessor())->imageAuthorizationSave($data),
+        "imageResizes/authorization/save" => fn() => (new DataProcessor())->imageResizesAuthorizationSave($data),
+        "user/outputSession"              => fn() => (new Authorization())->userOutput(),
+        "environment/authorization/fetch" => fn() => (new DataProcessor())->getEnvironment(),
+        "bookings/processPayments"         => fn() => (new BookingManager())->processPayments($data),
+        "bookings/createEditBooking"                   => fn() => (new BookingManager())->createEditBooking($data),
+        "bookings/cancelBooking"                   => fn() => (new BookingManager())->cancelBooking($data),
+        "bookings/sendConfirmation"         => fn() => (new BookingManager())->sendConfirmation($data),
+        "bookings/sendMessage"         => fn() => (new BookingManager())->sendMessage($data),
+        "bookings/invoice"         => fn() => (new BookingManager())->sendInvoice($data),
+        "bookings/openReceiptPdf"         => fn() => (new BookingManager())->openReceiptPdf($data),
+        "bookings/sendReceipt"         => fn() => (new BookingManager())->sendReceipt($data),
+        "bookings/isPaymentSystemUsed"         => fn() => (new BookingManager())->isPaymentSystemUsed(),
+        "payments/processInvoices"         => fn() => (new WayForPay())->processInvoices($data),
+        "user/scheduled"         => fn() => (new SystemManager())->scheduled($data),
+        "chanelmanager/getRefreshToken"         => fn() => (new Bed24())->getRefreshTokenByInviteCode($data),
+    ];
+    $handler = $routes[$action] ?? ReturnData::getInstance()->set("Unknown action: $action", ReturnType::THROW_EXCEPTION, "❗ ", ReturnDirection::LOG);
+    $handler();
+    DataProvider::getInstance()->commit();
+    ReturnData::getInstance()->prepare(null);
+} catch (\Throwable $exception) {
+    DataProvider::getInstance()->rollback();
+    ReturnData::getInstance()->prepare($exception);
+}
+ob_clean();
+$typeHeader = ReturnData::getInstance()->getHeader();
+if ($typeHeader === "application/json") {
+    echo json_encode(ReturnData::getInstance()->get(), JSON_UNESCAPED_UNICODE);
+} else if ($typeHeader === "text/html" || $typeHeader === "application/pdf") {
+    echo ReturnData::getInstance()->get()["data"];
+}
+exit;

@@ -1,0 +1,2 @@
+<a href="/booking.php?apartmentId=3&languageId=3" target="_blank" rel="noopener noreferrer">Cozy City Center Studio</a>
+<a href="/booking.php?apartmentId=2&languageId=3" target="_blank" rel="noopener noreferrer">Modern Riverview Apartment</a>

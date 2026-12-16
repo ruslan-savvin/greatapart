@@ -1,0 +1,108 @@
+.page-left-booking {
+    width: var(--page-calendar-max-width);
+    left: calc(50% - var(--page-calendar-max-width) - (var(--main-gap) / 2));
+}
+
+.page-right-booking {
+    width: var(--page-calendar-max-width);
+    left: calc(50% + (var(--main-gap) / 2));
+    right: auto;
+}
+
+#backToCalendar {
+    display: none;
+}
+
+@media (max-width: 990px) {
+    .page-left-booking,
+    .page-right-booking {
+        left: var(--main-gap);
+        right: var(--main-gap);
+        margin-left: auto;
+        margin-right: auto;
+        width: auto;
+        max-width: var(--page-calendar-max-width);
+    }
+    #backToCalendar {
+        display: inline-block;
+    }
+}
+
+
+.table-btn-half-row {
+    display: flex;
+    gap: calc(var(--main-gap) / 1.25);
+    width: 100%;
+}
+
+
+.table-btn-half-row .table-btn {
+    flex: 1 1 0;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    align-self: stretch;
+    aspect-ratio: auto;
+    padding: calc(var(--main-gap) / 1.5);
+}
+
+
+#costCalculationContainer {
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #2ecc71;
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+
+#costCalculationContainer:not(:has(table)) {
+  display: none;
+}
+
+#costCalculationContainer table {
+  border-collapse: collapse;
+}
+
+#costCalculationContainer td:first-child {
+  text-align: left;
+  padding-right: 12px;
+}
+
+#costCalculationContainer td:last-child {
+  vertical-align: top;
+  font-variant-numeric: tabular-nums;
+}
+
+.booking-input-zone,
+.booking-auth-zone {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  box-sizing: border-box;
+  background: #f8fafc;
+  border: 1px solid #cbd5e1;
+  border-left: 5px solid #2563eb;
+  border-radius: 8px;
+  padding: 12px 14px;
+}
+
+.booking-auth-zone {
+  border-left-color: #64748b;
+}
+
+#page0 fieldset.fieldset,
+#pageCalendar fieldset.fieldset {
+  padding-top: 2px;
+  padding-bottom: 4px;
+}
+
+#page0 .input-fieldset,
+#pageCalendar .input-fieldset {
+  height: 15px;
+  min-height: 0;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  line-height: 1.2;
+}
