@@ -134,9 +134,9 @@ class WayForPay
             ReturnData::getInstance()->set("message.wayForPay.PaymentSystemDisabled", ReturnType::THROW_EXCEPTION, "❗ ", ReturnDirection::USER);
         }
         $settings = $recordsGeneralSettings[0];
-        $this->isPaymentSystemUsed = $settings["isPaymentSystemUsed"];
+        $this->isPaymentSystemUsed = (bool) $settings["isPaymentSystemUsed"];
 
-        if ($this->isPaymentSystemUsed !== 1) {
+        if (!$this->isPaymentSystemUsed) {
             return;
         }
 
