@@ -1,10 +1,10 @@
--2025;
 import { localStoragePathGeneral, calendarPage } from "/js/admin/Constants.js";
 import { getVarCss } from "/js/common/GeneralFunctions.js";
 import { api } from "/js/common/ApiClient.js";
 import { DynamicForm } from "/js/common/DynamicForm.js";
 import { CommonData } from "/js/admin/CommonData.js";
 import { scriptsArr } from "/js/admin/Constants.js";
+import { translate } from "/js/common/Localization.js";
 
 let objectLanguage = null;
 let objectApartment = null;
@@ -111,6 +111,7 @@ document.getElementById(moduleName).onload = async function () {
   scriptsArr.forEach(([scriptId]) => {
     injectScript(scriptId);
   });
+  translate(document.querySelectorAll("title[data-translate]"));
 };
 
 const injectScript = (scriptId) => {

@@ -15,13 +15,22 @@ class TemplateBooking
         ob_start();
 ?>
         <!DOCTYPE html>
-        <html lang="en">
+        <html>
 
         <head>
-            <meta name="robots" content="noindex">
             <meta charset="UTF-8" />
             <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-            <title>Apartment Booking</title>
+            <meta http-equiv="x-ua-compatible" content="ie=edge" />
+            <meta name="robots" content="noindex, nofollow">
+            <link rel="apple-touch-icon" sizes="180x180" href="/images/favicon/apple-touch-icon.png">
+            <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon/favicon-32x32.png">
+            <link rel="icon" type="image/png" sizes="16x16" href="/images/favicon/favicon-16x16.png">
+            <link rel="manifest" href="/images/favicon/site.webmanifest">
+            <link rel="mask-icon" href="/images/favicon/safari-pinned-tab.svg" color="#5bbad5">
+            <link rel="shortcut icon" href="/images/favicon/favicon.ico">
+            <title data-translate='["templates.booking.mainTitle"]'>Apartment Booking</title>
+            <meta name="msapplication-TileColor" content="#da532c">
+            <meta name="theme-color" content="#ffffff">
             <link rel="stylesheet" href="/css/admin/constants.css" type="text/css">
             <link rel="stylesheet" href="/css/admin/page.css" type="text/css">
             <link rel="stylesheet" href="/css/booking/booking.css" type="text/css">
@@ -40,7 +49,7 @@ class TemplateBooking
         <body>
             <div id="dropdown" class="dropdown"></div>
             <div class="container-nav">
-                <img class="logo" src="/images/icons/logo.png" alt="logo">
+                <img class="logo" src="/images/favicon/logo.png" alt="logo">
                 <input type="checkbox" name="menu" id="menuburger" data-menuburger>
                 <label for="menuburger" class="menu-burger nav-div-hidden" data-menuburger>
                     <span data-menuburger></span>

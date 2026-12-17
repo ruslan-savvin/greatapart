@@ -2,6 +2,7 @@ import { localStoragePathGeneral, scriptsArr } from "/js/booking/Constants.js";
 import { getVarCss } from "/js/common/GeneralFunctions.js";
 import { api } from "/js/common/ApiClient.js";
 import { CommonData } from "/js/booking/CommonData.js";
+import { translate } from "/js/common/Localization.js";
 
 const moduleName = "main";
 
@@ -121,6 +122,7 @@ document.getElementById(moduleName).onload = async function () {
     page0?.classList.remove("page-hidden");
     pageCalendar?.classList.remove("page-hidden");
   }
+  translate(document.querySelectorAll("title[data-translate]"));
 };
 
 const injectScript = (scriptId) => {

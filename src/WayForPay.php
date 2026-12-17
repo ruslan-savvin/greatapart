@@ -5,7 +5,7 @@ namespace App;
 /**
  * payments
 DROP TRIGGER tr_payments_before_insert;
-CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_payments_before_insert` BEFORE INSERT ON `payments` FOR EACH ROW BEGIN
+CREATE DEFINER=`database_name`@`localhost` TRIGGER `tr_payments_before_insert` BEFORE INSERT ON `payments` FOR EACH ROW BEGIN
             SELECT id INTO @baseCode FROM currencies WHERE baseForCalculations = 1 LIMIT 1;
             SELECT baseCurrencyExchangeRates INTO @currentRate FROM currencies WHERE id = NEW.currencyId LIMIT 1;
             SET NEW.currencyBaseId = @baseCode;
@@ -15,7 +15,7 @@ CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_payments_before_insert` BEFORE
  */
 /** 
 DROP TRIGGER tr_payments_full_recalc;
-CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_payments_full_recalc` AFTER INSERT ON `payments` FOR EACH ROW BEGIN 
+CREATE DEFINER=`database_name`@`localhost` TRIGGER `tr_payments_full_recalc` AFTER INSERT ON `payments` FOR EACH ROW BEGIN 
             UPDATE invoices i SET 
                 i.total_paid = (
                     SELECT IFNULL(SUM(CASE 
@@ -44,7 +44,7 @@ CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_payments_full_recalc` AFTER IN
 
 /**
           DROP TRIGGER tr_payments_full_recalc_delete;
-CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_payments_full_recalc_delete` AFTER DELETE ON `payments` FOR EACH ROW BEGIN 
+CREATE DEFINER=`database_name`@`localhost` TRIGGER `tr_payments_full_recalc_delete` AFTER DELETE ON `payments` FOR EACH ROW BEGIN 
             UPDATE invoices i SET 
                 i.total_paid = (
                     SELECT IFNULL(SUM(CASE 
@@ -72,7 +72,7 @@ CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_payments_full_recalc_delete` A
  */
 /**
  DROP TRIGGER tr_payments_full_recalc_update;
-CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_payments_full_recalc_update` AFTER UPDATE ON `payments` FOR EACH ROW BEGIN 
+CREATE DEFINER=`database_name`@`localhost` TRIGGER `tr_payments_full_recalc_update` AFTER UPDATE ON `payments` FOR EACH ROW BEGIN 
             UPDATE invoices i SET 
                 i.total_paid = (
                     SELECT IFNULL(SUM(CASE 

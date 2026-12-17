@@ -5,7 +5,7 @@
 /**
  * invoices
 DROP TRIGGER tr_invoices_before_insert;
-CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_invoices_before_insert` BEFORE INSERT ON `invoices` FOR EACH ROW BEGIN
+CREATE DEFINER=`database_name`@`localhost` TRIGGER `tr_invoices_before_insert` BEFORE INSERT ON `invoices` FOR EACH ROW BEGIN
                 
             SELECT id INTO @baseCode FROM currencies WHERE baseForCalculations = 1 LIMIT 1;
             SELECT baseCurrencyExchangeRates INTO @currentRate FROM currencies WHERE id = NEW.currencyId LIMIT 1;
@@ -19,7 +19,7 @@ CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_invoices_before_insert` BEFORE
  */
 /**
  * bookings
- CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_bookings_before_insert` BEFORE INSERT ON `bookings` FOR EACH ROW BEGIN
+ CREATE DEFINER=`database_name`@`localhost` TRIGGER `tr_bookings_before_insert` BEFORE INSERT ON `bookings` FOR EACH ROW BEGIN
                 
             SELECT id INTO @baseCode FROM currencies WHERE baseForCalculations = 1 LIMIT 1;
             SELECT baseCurrencyExchangeRates INTO @currentRate FROM currencies WHERE id = NEW.currencyId LIMIT 1;
@@ -38,7 +38,7 @@ CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_invoices_before_insert` BEFORE
 /**
  * bookings
  DROP TRIGGER tr_bookings_before_update;
-CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_bookings_before_update` BEFORE UPDATE ON `bookings` FOR EACH ROW BEGIN
+CREATE DEFINER=`database_name`@`localhost` TRIGGER `tr_bookings_before_update` BEFORE UPDATE ON `bookings` FOR EACH ROW BEGIN
             IF (NEW.currencyId <> OLD.currencyId OR NEW.amount <> OLD.amount) THEN
                 SELECT id INTO @baseCode FROM currencies WHERE baseForCalculations = 1 LIMIT 1;
                 SELECT baseCurrencyExchangeRates INTO @currentRate FROM currencies WHERE id = NEW.currencyId LIMIT 1;
@@ -53,7 +53,7 @@ CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_bookings_before_update` BEFORE
 /**
  * bookings
  DROP TRIGGER tr_bookings_price_change;
-CREATE DEFINER=`siteName`@`localhost` TRIGGER `tr_bookings_price_change` BEFORE UPDATE ON `bookings` FOR EACH ROW BEGIN
+CREATE DEFINER=`database_name`@`localhost` TRIGGER `tr_bookings_price_change` BEFORE UPDATE ON `bookings` FOR EACH ROW BEGIN
                 IF OLD.baseAmount <> NEW.baseAmount THEN
                     SET NEW.balance_to_pay = NEW.baseAmount - (NEW.total_paid + NEW.total_held);
                 END IF;
@@ -981,7 +981,7 @@ class BookingManager
         $bookingId = $dataSnapshot["general"]["bookingId"];
         $dataTemp["queryParams"] = [
             "select" => [
-                "0" => ["action" => "+", "prefix" => "apartments", "columns" => "apartmentName, bedLinenChangeInterval, checkInTime, checkOutTime, countGuestsBasePrice, googlCoordinates, googleMaps, 
+                "0" => ["action" => "+", "prefix" => "apartments", "columns" => "apartmentName, bedLinenChangeInterval, checkInTime, checkOutTime, countGuestsBasePrice, coordinates, 
                 maxChildren, maxGuest, numberDaysFreeCancellation, paymentDeferment"],
             ],
             "tables" => ["apartments"],

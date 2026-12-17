@@ -227,6 +227,20 @@ class SystemManager
                 "token"           => [$platform => $code],
             ]);
         }
+
+        $tempDir = dirname(__DIR__, 1) . "/public/tempViber";
+
+        if (is_dir($tempDir)) {
+            $files = glob($tempDir . "/*");
+            $now = time();
+
+            foreach ($files as $file) {
+                if (is_file($file) && ($now - filemtime($file) > 86400)) {
+                    unlink($file);
+                }
+            }
+        }
+
         ReturnData::getInstance()->set($mes, ReturnType::MESSAGE, "✅ ", ReturnDirection::USER);
     }
 }

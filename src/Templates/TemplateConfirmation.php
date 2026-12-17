@@ -182,7 +182,7 @@ HTML;
         $checkInTime      = str_replace('-', ':', htmlspecialchars((string)($general['checkInTime'] ?? '')));
         $checkOutTime     = str_replace('-', ':', htmlspecialchars((string)($general['checkOutTime'] ?? '')));
         $apartmentName    = htmlspecialchars((string)($general['apartmentName'] ?? ''));
-        $googlCoordinates = htmlspecialchars((string)($general['googlCoordinates'] ?? ''));
+        $coordinates = htmlspecialchars((string)($general['coordinates'] ?? ''));
         $wishes           = htmlspecialchars((string)($general['wishes'] ?? ''));
         $freeCancelDays   = (int)($general['numberDaysFreeCancellation'] ?? 0);
         $linenInterval    = (int)($general['bedLinenChangeInterval'] ?? 0);
@@ -273,10 +273,10 @@ HTML;
         }
 
         $mapButtonHtml = '';
-        if ($googlCoordinates !== '') {
+        if ($coordinates !== '') {
             $mapButtonHtml = '
             <div style="margin-top: 12px;">
-                <a href="' . $googlCoordinates . '" target="_blank" style="display: inline-block; background-color: #2980b9; color: #fffffe; border: 2px solid #5dade2; text-decoration: none; font-size: 13px; font-weight: bold; padding: 8px 14px; border-radius: 6px;" data-translate="templates.booking.confirmation.googleMaps"></a>
+                <a href="' . $coordinates . '" target="_blank" style="display: inline-block; background-color: #2980b9; color: #fffffe; border: 2px solid #5dade2; text-decoration: none; font-size: 13px; font-weight: bold; padding: 8px 14px; border-radius: 6px;" data-translate="templates.booking.confirmation.maps"></a>
             </div>';
         }
 
