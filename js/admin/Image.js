@@ -87,6 +87,8 @@ const callBackAction = async (menuStorage) => {
   if (menuStorage.menu.action === "add") {
     const fileInput = document.getElementById("selectFile2");
     fileInput.__contextTable = menuStorage.context;
+    fileInput.__selectedApartmentId = menuStorage.settings.outPutData.apartmentId;
+    fileInput.__main = menuStorage.settings.outPutData.main;
     fileInput.click();
     return false;
   } else if (menuStorage.menu.action === "del") {
@@ -211,7 +213,8 @@ document.getElementById("selectFile2").onchange = async (event) => {
       img.onload = () => {
         const fields = {
           dataSrcset: img.src,
-          apartmentId: window.apartmentId,
+          apartmentId: fileInput.__selectedApartmentId,
+          main: fileInput.__main,
           resize: -1,
           size: `${(file.size / 1048576).toFixed(2)} MB (${img.naturalWidth}x${img.naturalHeight})`,
           type: file.type,

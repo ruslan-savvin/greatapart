@@ -168,9 +168,15 @@ class DataProcessor
                 $actions["del"]["queryData"][] = $item;
             }
         }
-        if (!empty($actions["add"]["queryData"])) $this->processAddition($actions["add"], $uploadDir);
-        if (!empty($actions["edit"]["queryData"])) $this->processEdition($actions["edit"]);
-        if (!empty($actions["del"]["queryData"])) $this->processDeletion($actions["del"], $uploadDir);
+        if (!empty($actions["add"]["queryData"])) {
+            $this->processAddition($actions["add"], $uploadDir);
+        }
+        if (!empty($actions["edit"]["queryData"])) {
+            $this->processEdition($actions["edit"]);
+        }
+        if (!empty($actions["del"]["queryData"])) {
+            $this->processDeletion($actions["del"], $uploadDir);
+        }
         if (empty($actions["add"]["queryData"]) && empty($actions["edit"]["queryData"]) && empty($actions["del"]["queryData"])) {
             ReturnData::getInstance()->set("The data array is empty", ReturnType::THROW_EXCEPTION, "❗ ", ReturnDirection::LOG);
         } else {
@@ -317,15 +323,7 @@ class DataProcessor
                 $uniqueIds[] = $item["originalId"];
             }
         }
-        $id = implode(",", $uniqueIds);
-        $where = ["changed" => 4, "where" => "WHERE images.id IN (" . $id . ")"];
-        $dataTemp = [
-            "table" => "images",
-            "queryData" => [
-                "0" => array_merge($where)
-            ]
-        ];
-        DataProvider::getInstance()->save($dataTemp);
+        DataProvider::getInstance()->save($dataDel);
     }
 
     public function imageResizesAuthorizationSave(array $data)

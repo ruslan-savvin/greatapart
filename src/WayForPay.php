@@ -135,6 +135,11 @@ class WayForPay
         }
         $settings = $recordsGeneralSettings[0];
         $this->isPaymentSystemUsed = $settings["isPaymentSystemUsed"];
+
+        if ($this->isPaymentSystemUsed !== 1) {
+            return;
+        }
+
         $allMessage = [];
         if (isset($settings["paymentProviderTestMode"]) && $settings["paymentProviderTestMode"] === 1) {
             if (!empty($settings["paymentProviderAccountTest"]) && !empty($settings["paymentProviderPasswordTest"])) {

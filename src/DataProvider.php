@@ -298,11 +298,14 @@ class DataProvider
     {
         $table = $data["table"];
         $typesMap = $this->getTableTypes([$table], true);
-        $where = $data["where"];
+        $rawWhere = $object[0]["where"];
+        if (empty(trim($rawWhere))) {
+            return;
+        }
         $params = isset($object["params"]) ? $object["params"] : [];
         $finalTypes = "";
         $sqlParams = [];
-        $where = $this->setPlaceholders($where, $typesMap, $sqlParams, $finalTypes);
+        $where = $this->setPlaceholders($rawWhere, $typesMap, $sqlParams, $finalTypes);
         $sql = "DELETE FROM " . $table . " " . $where;
         $stmt = $this->sqlLink->prepare($sql);
         if (!empty($sqlParams)) {
@@ -336,6 +339,7 @@ class DataProvider
             if ($col === "id") continue;
             $setParts[] = "target.`$col` = COALESCE(source.`$col`, target.`$col`)";
         }
+        if (empty($setParts)) return;
         $setSql = implode(", ", $setParts);
         $colNamesList = implode(", ", $columns);
         $sql = "UPDATE `$table` AS target
