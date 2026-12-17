@@ -58,7 +58,7 @@ class GeneralFunctions
                 $mes = $mesTemp[$keyMes]["textValue"] ?? "You must provide at least one recipient email address.";
                 ReturnData::getInstance()->set($mes, ReturnType::MESSAGE, "⚠️ ", ReturnDirection::USER);
             } else {
-                ReturnData::getInstance()->set($mail->ErrorInfo, ReturnType::MESSAGE, "⚠️ ", ReturnDirection::LOG);
+                ReturnData::getInstance()->set($mail->ErrorInfo, ReturnType::THROW_EXCEPTION, "", ReturnDirection::LOG);
             }
         }
     }
