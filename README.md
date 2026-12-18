@@ -5,51 +5,43 @@ A full-featured apartment rental, booking management, and property administratio
 ## Key Features
 
 ### Public Booking & Guest Experience
-* **Online Reservations:** Real-time availability checking, dynamic price calculation (based on base rates, guest counts, children age rules, cleaning fees, and length-of-stay discounts), and instant booking creation.
-* **Multi-Language & Multi-Currency Support:** Dynamic interface localization (`data-translate` engine) and automatic currency conversion based on configured exchange rates.
-* **Bot Protection:** Integrated Google reCAPTCHA Enterprise verification for public requests and authentication.
+
+- **Online Reservations:** Real-time availability checking, dynamic price calculation (based on base rates, guest counts, children age rules, cleaning fees, and length-of-stay discounts), and instant booking creation.
+- **Multi-Language & Multi-Currency Support:** Dynamic interface localization (`data-translate` engine) and automatic currency conversion based on configured exchange rates.
+- **Bot Protection:** Integrated Google reCAPTCHA Enterprise verification for public requests and authentication.
 
 ### Administrative Panel
-* **Reservation Management:** Full lifecycle management of bookings (creating, editing, canceling with reasons), tracking balances, holds, and reservation sources.
-* **Interactive Availability Calendar:** Visual multi-month calendar displaying check-ins, check-outs, active stays, daily rates, minimum stay rules, and blocked dates with bulk editing capabilities.
-* **Financials, Invoicing & Payments:** Nested management of invoices and payments, support for cash and online transactions, payment holds, and PDF fiscal receipt generation/dispatch.
-* **Automated & Custom Guest Messaging:** Built-in email/messenger notification engine with localized templates for booking confirmations, payment invoices, check-in instructions, welcome messages, check-out reminders, and feedback requests.
-* **Apartment & Media Settings:** Granular configuration of apartment parameters (check-in/out times, bed linen change intervals, free cancellation windows, pricing rules, discounts) and gallery management with automated WebP resizing and localized `alt` tags.
-* **System & Reference Management:** Management of currencies, languages, users, scheduled background tasks, and system logs.
+
+- **Reservation Management:** Full lifecycle management of bookings (creating, editing, canceling with reasons), tracking balances, holds, and reservation sources.
+- **Interactive Availability Calendar:** Visual multi-month calendar displaying check-ins, check-outs, active stays, daily rates, minimum stay rules, and blocked dates with bulk editing capabilities.
+- **Financials, Invoicing & Payments:** Nested management of invoices and payments, support for cash and online transactions, payment holds, and PDF fiscal receipt generation/dispatch.
+- **Automated & Custom Guest Messaging:** Built-in email/messenger notification engine with localized templates for booking confirmations, payment invoices, check-in instructions, welcome messages, check-out reminders, and feedback requests.
+- **Apartment & Media Settings:** Granular configuration of apartment parameters (check-in/out times, bed linen change intervals, free cancellation windows, pricing rules, discounts) and gallery management with automated WebP resizing and localized `alt` tags.
+- **System & Reference Management:** Management of currencies, languages, users, scheduled background tasks, and system logs.
 
 ### External Integrations
-* **Channel Manager (Beds24):** Two-way synchronization of bookings, availability, and rates with platforms like Booking.com and Airbnb.
-* **Payment Gateway (WayForPay):** Online invoice generation, payment processing, hold management, and fiscalization callbacks.
-* **Messengers (Telegram & Viber):** Webhook handlers and bot notifications for staff and guests.
+
+- **Channel Manager (Beds24):** Two-way synchronization of bookings, availability, and rates with platforms like Booking.com and Airbnb.
+- **Payment Gateway (WayForPay):** Online invoice generation, payment processing, hold management, and fiscalization callbacks.
+- **Messengers (Telegram & Viber):** Webhook handlers and bot notifications for staff and guests.
 
 ## Architecture & Project Structure
 
 ### System Data Flow
 
 ```mermaid
-flowchart TB
-    subgraph OTA ["Booking Platforms"]
-        Booking["Booking.com / Airbnb"]
-    end
+graph TD
+    OTA[Booking.com & Airbnb]
+    Beds24[Beds24 Channel Manager]
+    WayForPay[WayForPay Payment Gateway]
+    Server[Server Core - PHP Backend]
+    ClientUI[Guest Booking Interface]
+    AdminUI[Admin Panel Interface]
+    Notify[Client Notifications: Telegram, Viber, Email]
 
-    Beds24["Beds24 (Channel Manager)"]
-    WayForPay["WayForPay (Payments)"]
-
-    Server["Server Core (Backend)"]
-
-    subgraph Frontend ["Web Interfaces"]
-        ClientUI["Guest Booking Interface"]
-        AdminUI["Admin Panel Interface"]
-    end
-
-    subgraph Notifications ["Client Notifications (Telegram, Viber, Email)"]
-        Notify["Booking Confirmations & Feedback Requests"]
-    end
-
-    Booking <--> Beds24
+    OTA <--> Beds24
     Beds24 <--> Server
     WayForPay <--> Server
-
     Server <--> ClientUI
     Server <--> AdminUI
     Server --> Notify
@@ -59,20 +51,20 @@ flowchart TB
 
 The project is built with **PHP** on the backend and **Vanilla ES6+ JavaScript** on the frontend, utilizing a custom data-gateway architecture.
 
-* **`index.php` / `booking.php` / `admin.php` / `viber.php`** — Entry points for the public website, booking flow, administrative dashboard, and Viber webhook.
-* **`src/` (Backend Core):**
-  * `GatewayPublicData.php` & `GatewayAuthorizedData.php` — Unified API gateways routing public and authenticated frontend requests.
-  * `Authorization.php` — Two-step OTP/email authentication with reCAPTCHA Enterprise validation.
-  * `BookingManager.php` — Core reservation logic, pricing calculations, invoice generation, and PDF receipt handling.
-  * `Bed24.php` — Integration client for Beds24 channel manager.
-  * `WayForPay.php` — Payment processing, holds, and webhook signature verification.
-  * `MessengerBotHandler.php` — Telegram and Viber bot communication handler.
-  * `Localization.php` — Server-side translation and template rendering engine.
-* **`js/` (Frontend Modules):**
-  * `js/common/` — Reusable UI and core utilities (`ApiClient.js`, `DynamicForm.js`, `TableManagement.js`, `ModalWindow.js`, `Localization.js`).
-  * `js/admin/` — Administrative views (`Authorization.js`, `BookingCalendar.js`, `BookingSettings.js`, `ReservationTableManager.js`, `Image.js`, `Reference.js`, `SystemManager.js`).
-* **`config/` & `deploy/`** — Environment configurations and deployment scripts.
-* **`css/` & `images/`** — Stylesheets and apartment media assets (including WebP gallery storage).
+- **`index.php` / `booking.php` / `admin.php` / `viber.php`** — Entry points for the public website, booking flow, administrative dashboard, and Viber webhook.
+- **`src/` (Backend Core):**
+  - `GatewayPublicData.php` & `GatewayAuthorizedData.php` — Unified API gateways routing public and authenticated frontend requests.
+  - `Authorization.php` — Two-step OTP/email authentication with reCAPTCHA Enterprise validation.
+  - `BookingManager.php` — Core reservation logic, pricing calculations, invoice generation, and PDF receipt handling.
+  - `Bed24.php` — Integration client for Beds24 channel manager.
+  - `WayForPay.php` — Payment processing, holds, and webhook signature verification.
+  - `MessengerBotHandler.php` — Telegram and Viber bot communication handler.
+  - `Localization.php` — Server-side translation and template rendering engine.
+- **`js/` (Frontend Modules):**
+  - `js/common/` — Reusable UI and core utilities (`ApiClient.js`, `DynamicForm.js`, `TableManagement.js`, `ModalWindow.js`, `Localization.js`).
+  - `js/admin/` — Administrative views (`Authorization.js`, `BookingCalendar.js`, `BookingSettings.js`, `ReservationTableManager.js`, `Image.js`, `Reference.js`, `SystemManager.js`).
+- **`config/` & `deploy/`** — Environment configurations and deployment scripts.
+- **`css/` & `images/`** — Stylesheets and apartment media assets (including WebP gallery storage).
 
 ## License
 
