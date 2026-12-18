@@ -23,7 +23,7 @@ A full-featured apartment rental, booking management, and property administratio
 
 - **Channel Manager (Beds24):** Two-way synchronization of bookings, availability, and rates with platforms like Booking.com and Airbnb.
 - **Payment Gateway (WayForPay):** Online invoice generation, payment processing, hold management, and fiscalization callbacks.
-- **Messengers (Telegram & Viber):** Webhook handlers and bot notifications for staff and guests.
+- **Messengers (WhatsApp Telegram Viber):** Webhook handlers and bot notifications for staff and guests.
 
 ## Architecture & Project Structure
 
@@ -37,7 +37,7 @@ graph TD
     Server[Server Core - PHP Backend]
     ClientUI[Guest Booking Interface]
     AdminUI[Admin Panel Interface]
-    Notify[Client Notifications: Telegram, Viber, Email]
+    Notify[Client Notifications: WhatsApp, Telegram, Viber, Email]
 
     OTA <--> Beds24
     Beds24 <--> Server
