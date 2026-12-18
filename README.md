@@ -68,6 +68,10 @@ The project is built with **PHP** on the backend and **Vanilla ES6+ JavaScript**
 - **`config/` & `deploy/`** — Environment configurations and deployment scripts.
 - **`css/` & `images/`** — Stylesheets and apartment media assets (including WebP gallery storage).
 
+## Installation & Deployment
+
+A step-by-step guide for deploying **GreatApart** on a clean Ubuntu/Debian server (Apache, MySQL, PHP, Composer, Headless Chrome, SSL, and initial admin setup) is available in the [INSTALL.md](INSTALL.md) file.
+
 ## License
 
 This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
