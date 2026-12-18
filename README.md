@@ -70,7 +70,7 @@ The project is built with **PHP** on the backend and **Vanilla ES6+ JavaScript**
 
 ## Installation & Deployment
 
-A step-by-step guide for deploying **GreatApart** on a clean Ubuntu/Debian server (Apache, MySQL, PHP, Composer, Headless Chrome, SSL, and initial admin setup) is available in the [INSTALL.md](INSTALL.md) file.
+A step-by-step guide for deploying **GreatApart** on a clean Ubuntu/Debian server (Apache, MySQL, PHP, Composer, Headless Chrome, SSL, and initial admin setup) is available in the [docs/INSTALL.md](docs/INSTALL.md) file.
 
 ## License
 

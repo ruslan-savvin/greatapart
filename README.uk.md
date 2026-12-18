@@ -70,7 +70,7 @@ graph TD
 
 ## Встановлення та розгортання
 
-Покрокова інструкція з розгортання **GreatApart** на чистому сервері Ubuntu/Debian (налаштування Apache, MySQL, PHP, Composer, Headless Chrome, SSL та первинний запуск адмін-панелі) доступна у файлі [INSTALL.md](INSTALL.md).
+Покрокова інструкція з розгортання **GreatApart** на чистому сервері Ubuntu/Debian (налаштування Apache, MySQL, PHP, Composer, Headless Chrome, SSL та первинний запуск адмін-панелі) доступна у файлі [docs/INSTALL.md](docs/INSTALL.md).
 
 ## Ліцензія
 
