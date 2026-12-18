@@ -27,6 +27,20 @@ A full-featured apartment rental, booking management, and property administratio
 - **Payment Gateway (WayForPay):** Online invoice generation, payment processing, hold management, and fiscalization callbacks.
 - **Messengers (WhatsApp Telegram Viber):** Webhook handlers and bot notifications for staff and guests.
 
+## Screenshots
+
+### Guest Booking Interface (Desktop & Mobile)
+
+|                                         Desktop View                                         |                                         Mobile Calendar                                         |                                    Mobile Booking Form                                     |
+| :------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------: |
+| <img src="docs/screenshots/booking-desktop.png" alt="Desktop Booking Interface" width="460"> | <img src="docs/screenshots/booking-mobile-calendar.png" alt="Mobile Calendar View" width="210"> | <img src="docs/screenshots/booking-mobile-form.png" alt="Mobile Booking Form" width="210"> |
+
+### Administrative Panel — Financials, Invoicing & Payments
+
+|                                       Invoice Configuration                                        |                                    Payment Type Selection                                    |                                    Nested Invoices & Transactions                                     |
+| :------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: |
+| <img src="docs/screenshots/admin-invoice-modal.png" alt="Invoice Configuration Modal" width="300"> | <img src="docs/screenshots/admin-payment-type.png" alt="Payment Type Selection" width="300"> | <img src="docs/screenshots/admin-payments-nested.png" alt="Nested Invoices and Payments" width="300"> |
+
 ## Architecture & Project Structure
 
 ### System Data Flow
