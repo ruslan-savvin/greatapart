@@ -69,6 +69,22 @@ A full-featured apartment rental, booking management, and property administratio
 
 </details>
 
+<details>
+<summary><b>Automated Guest Notifications — Email & PDF Booking Confirmation</b> — <i>click to expand</i></summary>
+<br>
+
+|                                      Guest Booking Confirmation                                      |                                            Admin Email Templates                                            |
+| :--------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------: |
+| <img src="docs/screenshots/booking-success-modal.png" alt="Guest Booking Success Modal" width="380"> | <img src="docs/screenshots/admin-email-templates.png" alt="Admin Email Notification Templates" width="460"> |
+
+|                                         Email Header & Preview                                         |                                         Stay & Guest Details                                         |                                         Cost Breakdown & Messengers                                         |
+| :----------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------------: |
+| <img src="docs/screenshots/email-confirmation-header.png" alt="Email Confirmation Header" width="280"> | <img src="docs/screenshots/email-confirmation-details.png" alt="Stay and Guest Details" width="280"> | <img src="docs/screenshots/email-confirmation-pricing.png" alt="Cost Breakdown and Messengers" width="280"> |
+
+📄 **[View generated PDF confirmation sample (`confirmation.pdf`)](docs/screenshots/confirmation.pdf)**
+
+</details>
+
 ## Architecture & Project Structure
 
 ### System Data Flow
