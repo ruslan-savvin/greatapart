@@ -29,17 +29,25 @@ A full-featured apartment rental, booking management, and property administratio
 
 ## Screenshots
 
-### Guest Booking Interface (Desktop & Mobile)
+<details>
+<summary><b>Guest Booking Interface (Desktop & Mobile)</b> — <i>click to expand</i></summary>
+<br>
 
-|                                         Desktop View                                         |                                         Mobile Calendar                                         |                                    Mobile Booking Form                                     |
-| :------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------: | :----------------------------------------------------------------------------------------: |
-| <img src="docs/screenshots/booking-desktop.png" alt="Desktop Booking Interface" width="460"> | <img src="docs/screenshots/booking-mobile-calendar.png" alt="Mobile Calendar View" width="210"> | <img src="docs/screenshots/booking-mobile-form.png" alt="Mobile Booking Form" width="210"> |
+|                                   Desktop View                                   |                                   Mobile Calendar                                   |                              Mobile Booking Form                               |
+| :------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------: | :----------------------------------------------------------------------------: |
+| <img src="docs/booking-desktop.png" alt="Desktop Booking Interface" width="460"> | <img src="docs/booking-mobile-calendar.png" alt="Mobile Calendar View" width="210"> | <img src="docs/booking-mobile-form.png" alt="Mobile Booking Form" width="210"> |
 
-### Administrative Panel — Financials, Invoicing & Payments
+</details>
 
-|                                       Invoice Configuration                                        |                                    Payment Type Selection                                    |                                    Nested Invoices & Transactions                                     |
-| :------------------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------------------: |
-| <img src="docs/screenshots/admin-invoice-modal.png" alt="Invoice Configuration Modal" width="300"> | <img src="docs/screenshots/admin-payment-type.png" alt="Payment Type Selection" width="300"> | <img src="docs/screenshots/admin-payments-nested.png" alt="Nested Invoices and Payments" width="300"> |
+<details>
+<summary><b>Administrative Panel — Financials, Invoicing & Payments</b> — <i>click to expand</i></summary>
+<br>
+
+|                                 Invoice Configuration                                  |                              Payment Type Selection                              |                              Nested Invoices & Transactions                               |
+| :------------------------------------------------------------------------------------: | :------------------------------------------------------------------------------: | :---------------------------------------------------------------------------------------: |
+| <img src="docs/admin-invoice-modal.png" alt="Invoice Configuration Modal" width="300"> | <img src="docs/admin-payment-type.png" alt="Payment Type Selection" width="300"> | <img src="docs/admin-payments-nested.png" alt="Nested Invoices and Payments" width="300"> |
+
+</details>
 
 ## Architecture & Project Structure
 
