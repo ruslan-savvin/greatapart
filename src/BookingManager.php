@@ -1016,6 +1016,7 @@ class BookingManager
         $imageData = (!empty($imagePath) && file_exists($imagePath))
             ? base64_encode(file_get_contents($imagePath))
             : "R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
+        $dataSnapshot["general"]["accessCode"] = bin2hex(random_bytes(5));
         $dataSnapshot["general"] = array_merge($dataSnapshot["general"], $recordsApartments[0]);
         $dataSnapshot["files"]["mainFoto"] = $imageData;
         $jsonSnapshot = json_encode($dataSnapshot, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);

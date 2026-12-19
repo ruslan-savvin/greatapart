@@ -2,7 +2,7 @@
 
 namespace App\Templates;
 
-
+use App\DataProvider;
 
 class TemplateConfirmation
 {
@@ -169,10 +169,19 @@ HTML;
         $languageId         = $recordsBookings[0]["languageId"];
         $canceled           = $recordsBookings[0]["canceled"];
         $reasonCancellation = $recordsBookings[0]["reasonCancellation"];
-
         $general = $snapshot['general'] ?? [];
         $cost    = $snapshot['cost'] ?? [];
 
+        $dataTemp = [];
+        $dataTemp["queryParams"] = [
+            "select" => [
+                "0" => ["action" => "+", "prefix" => "generalSettings", "columns" => "domain"],
+            ],
+            "tables" => ["generalSettings"],
+        ];
+        $recordsGeneralSettings = DataProvider::getInstance()->read($dataTemp);
+
+        $cancelUrl =        $recordsGeneralSettings[0]["domain"] . "/cancel-booking.php?id=" . $general['accessCode'] . "&languageId=" . $languageId;
         $bookingId        = htmlspecialchars((string)($general['bookingId'] ?? ''));
         $dateBooking      = htmlspecialchars((string)($general['dateBooking'] ?? ''));
         $dateArrival      = htmlspecialchars((string)($general['dateArrival'] ?? ''));
@@ -231,6 +240,12 @@ HTML;
         </span>
         <div style="margin-bottom: 10px; font-size: 13px; color: #e74c3c;">
             <span data-translate="templates.booking.confirmation.reasonCancellation"></span>: ' . $reasonTextHtml . '
+        </div>';
+        } else {
+
+            $statusHtml = '
+        <div style="margin-bottom: 12px;">
+            <a href="' . $cancelUrl . '" target="_blank" style="display: inline-block; background-color: #ffffff; color: #e74c3c; border: 2px solid #e74c3c; text-decoration: none; font-size: 13px; font-weight: bold; padding: 7px 14px; border-radius: 6px;" data-translate="templates.booking.confirmation.cancelBooking"></a>
         </div>';
         }
 
