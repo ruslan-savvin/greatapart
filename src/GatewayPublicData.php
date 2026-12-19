@@ -56,6 +56,8 @@ try {
         "channel/callback" => fn() => (new Bed24())->channelCallback($data),
         "templates/modalWindow" => fn() => (new \App\Templates\TemplateModalWindow())->getTemplateModalWindow(),
         "templates/bookingPage" => fn() => (new \App\Templates\TemplateBooking())->getTemplateBookingPage(),
+        "templates/onlineCheckin" => fn() => (new \App\Templates\TemplateOnlineCheckin())->getOnlineCheckinPage(),
+        "templates/cancelBooking" => fn() => (new \App\Templates\TemplateCancelBooking())->getCancelBookingPage(),
         "booking/previewCost" => fn() => (new BookingManager())->getBookingPreviewCost($data),
         "booking/createBooking" => fn() => (new BookingManager())->createBooking($data),
         "booking/requestOneTimeCode" => fn() => (new BookingManager())->requestOneTimeCode($data),
