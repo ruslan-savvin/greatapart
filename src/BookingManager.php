@@ -1256,7 +1256,6 @@ class BookingManager
         $gf->sendEmailMessage($dataTemp);
     }
 
-
     public function onlineCheckin(array $data)
     {
         $auth = new Authorization();
@@ -1266,6 +1265,7 @@ class BookingManager
         $firstName   = trim((string)($data["queryData"]["firstName"] ?? ""));
         $surname     = trim((string)($data["queryData"]["surname"] ?? ""));
         $rawContent  = (string)($data["queryData"]["passportFile"]["content"] ?? "");
+        $passportFile = $data["queryData"]["passportFile"] ?? [];
 
         if (empty($bookingCode)) {
             ReturnData::getInstance()->set("Empty or invalid booking access code in onlineCheckin", ReturnType::THROW_EXCEPTION, "", ReturnDirection::LOG);
@@ -1279,17 +1279,11 @@ class BookingManager
         if (empty($rawContent)) {
             ReturnData::getInstance()->set("Missing passport file content in onlineCheckin", ReturnType::THROW_EXCEPTION, "", ReturnDirection::LOG);
         }
-        $passportFile = $data["queryData"]["passportFile"] ?? [];
-        $rawContent = (string)($passportFile["content"] ?? "");
-        if (empty($rawContent)) {
-            ReturnData::getInstance()->set("Missing passport file content in onlineCheckin", ReturnType::THROW_EXCEPTION, "", ReturnDirection::LOG);
-        }
         $base64Clean = preg_replace('/^data:[^;]+;base64,/', '', $rawContent);
         $binaryData = base64_decode($base64Clean, true);
         if ($binaryData === false) {
             ReturnData::getInstance()->set("Invalid base64 file encoding in onlineCheckin", ReturnType::THROW_EXCEPTION, "", ReturnDirection::LOG);
         }
-
         $dataTemp = [];
         $dataTemp["queryParams"] = [
             "select" => [
@@ -1308,31 +1302,60 @@ class BookingManager
             ReturnData::getInstance()->set("forma.onlineCheckin.message.success", ReturnType::MESSAGE, "✅ ", ReturnDirection::USER);
             return;
         }
+        $imageInfo = @getimagesizefromstring($binaryData);
+        if ($imageInfo === false) {
+            ReturnData::getInstance()->set("Uploaded file is not a valid image in onlineCheckin", ReturnType::THROW_EXCEPTION, "❗ ", ReturnDirection::LOG);
+        }
+        [$width, $height] = $imageInfo;
+        $maxSize = 400;
+        $fileType = (string)($passportFile["type"] ?? $imageInfo["mime"] ?? "image/jpeg");
+        $fileName = (string)($passportFile["name"] ?? "passport.jpg");
 
+        if ($width > $maxSize || $height > $maxSize) {
+            $srcImage = @imagecreatefromstring($binaryData);
+            if ($srcImage === false) {
+                ReturnData::getInstance()->set("Failed to create image resource in onlineCheckin", ReturnType::THROW_EXCEPTION, "❗ ", ReturnDirection::LOG);
+            }
+            if ($width >= $height) {
+                $newWidth  = $maxSize;
+                $newHeight = (int)round($height * ($maxSize / $width));
+            } else {
+                $newHeight = $maxSize;
+                $newWidth  = (int)round($width * ($maxSize / $height));
+            }
+            $resizedImage = imagescale($srcImage, $newWidth, $newHeight);
+            ob_start();
+            imagejpeg($resizedImage, null, 85);
+            $binaryData = ob_get_clean();
 
-        $dataSnapshot["guestDocument"] = [
-            "firstName" => trim((string)($data["queryData"]["firstName"] ?? "")),
-            "surname"   => trim((string)($data["queryData"]["surname"] ?? "")),
-            "uploadedAt" => date("Y-m-d H:i:s"),
-        ];
-        $dataSnapshot["files"]["document"] = [
-            "name"    => (string)($passportFile["name"] ?? "passport"),
-            "type"    => (string)($passportFile["type"] ?? "application/octet-stream"),
-            "content" => base64_encode($binaryData),
-        ];
+            imagedestroy($srcImage);
+            imagedestroy($resizedImage);
 
-        $jsonSnapshot = json_encode($dataSnapshot, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
-
-        $dataTemp = [
-            "table" => "bookings",
-            "queryData" => ["0" => [
-                "changed" => 3,
-                "id" => $bookingId,
-                "snapshot" => $jsonSnapshot
-            ]]
-        ];
-        DataProvider::getInstance()->save($dataTemp);
-
+            $fileType = "image/jpeg";
+            $fileName = pathinfo($fileName, PATHINFO_FILENAME) . ".jpg";
+        }
+        $patchJson = json_encode([
+            "guestDocument" => [
+                "firstName"  => $firstName,
+                "surname"    => $surname,
+                "uploadedAt" => date("Y-m-d H:i:s"),
+            ],
+            "files" => [
+                "document" => [
+                    "name"    => $fileName,
+                    "type"    => $fileType,
+                    "content" => base64_encode($binaryData),
+                ]
+            ]
+        ], JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+        $sqlLink = (new SqlLink())->link;
+        $stmt = $sqlLink->prepare("
+                UPDATE `bookings`
+                SET `snapshot` = JSON_MERGE_PATCH(COALESCE(`snapshot`, '{}'), CAST(? AS JSON))
+                WHERE `id` = ?
+                ");
+        $stmt->bind_param("si", $patchJson, $bookingId);
+        $stmt->execute();
         ReturnData::getInstance()->set("forma.onlineCheckin.message.success", ReturnType::MESSAGE, "✅ ", ReturnDirection::USER);
     }
 
