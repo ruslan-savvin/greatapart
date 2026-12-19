@@ -42,7 +42,7 @@ const reportStatus = async (data) => {
   if (footerKey) {
     footerSpan = document.createElement("span");
     footerSpan.dataset.translate = footerKey;
-    await translate([footerSpan], null, window.apartment ?? 1);
+    await translate([footerSpan], null, window.apartment);
   }
 
   const mW = new modalWindow();

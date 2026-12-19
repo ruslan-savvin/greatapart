@@ -133,7 +133,18 @@ class ReturnData
         if ($message && !($ex instanceof CustomUserException)) {
             $this->returnArray["message"][] = ["❗ ", "message.system.unexpectedError"];
             if (str_contains($_SERVER['SCRIPT_NAME'] ?? '', 'GatewayPublicData.php')) {
-                $this->returnArray["message"][] = ["footerContacts", "message.system.footerContacts"];
+                //$this->returnArray["message"][] = ["footerContacts", "message.system.footerContacts"];
+                $phone = "";
+                $recordsApartments = DataProvider::getInstance()->read([
+                    "queryParams" => [
+                        "select" => ["0" => ["action" => "+", "prefix" => "apartments", "columns" => "telefon"]],
+                        "tables" => ["apartments"],
+                        "where"  => "WHERE apartments.isGeneral IN (1)"
+                    ]
+                ]);
+                $phone = $recordsApartments[0]["telefon"] ?? "";
+                $footerData = json_encode(["message.system.footerContacts", $phone, $phone, $phone], JSON_UNESCAPED_UNICODE);
+                $this->returnArray["message"][] = ["footerContacts", $footerData];
             }
         }
     }

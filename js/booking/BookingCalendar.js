@@ -1,6 +1,6 @@
 import { api } from "/js/common/ApiClient.js";
 import { reportStatus, getModuleName } from "/js/common/GeneralFunctions.js";
-import { calendarPage, localStoragePathGeneral } from "/js/booking/Constants.js";
+import { calendarPage } from "/js/booking/Constants.js";
 import { translate } from "/js/common/Localization.js";
 import { CommonData } from "/js/booking/CommonData.js";
 

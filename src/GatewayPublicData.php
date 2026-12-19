@@ -61,6 +61,8 @@ try {
         "booking/previewCost" => fn() => (new BookingManager())->getBookingPreviewCost($data),
         "booking/createBooking" => fn() => (new BookingManager())->createBooking($data),
         "booking/requestOneTimeCode" => fn() => (new BookingManager())->requestOneTimeCode($data),
+        "booking/onlineCheckin" => fn() => (new BookingManager())->onlineCheckin($data),
+        "booking/onlineCancelBooking" => fn() => (new BookingManager())->onlineCancelBooking($data),
         "user/scheduled" => function () use ($data) {
             // Block execution from a browser (CLI only)
             if (php_sapi_name() !== 'cli') {

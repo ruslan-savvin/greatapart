@@ -8,7 +8,7 @@ use App\ReturnDirection;
 
 class TemplateCancelBooking
 {
-    public function getCancelBookingPage() //https://greatapart.com/cancel-booking.php
+    public function getCancelBookingPage() //https://greatapart/cancel-booking.php
     {
 
         $html = "Hi";

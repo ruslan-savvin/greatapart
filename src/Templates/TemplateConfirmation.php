@@ -2,7 +2,7 @@
 
 namespace App\Templates;
 
-use Cake\Core\App;
+
 
 class TemplateConfirmation
 {

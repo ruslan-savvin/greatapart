@@ -1110,7 +1110,13 @@ class BookingManager
             }
         }
         // ==========================================
-        ReturnData::getInstance()->set("message.bookingManager.reservationCanceled", ReturnType::MESSAGE, "✅ ", ReturnDirection::USER);
+        if ($isClientBooking) {
+            $mes = "forma.cancelBooking.message.success";
+            ReturnData::getInstance()->clear(ReturnType::MESSAGE);
+        } else {
+            $mes = "message.bookingManager.reservationCanceled";
+        }
+        ReturnData::getInstance()->set($mes, ReturnType::MESSAGE, "✅ ", ReturnDirection::USER);
     }
 
     public function isPaymentSystemUsed()
@@ -1248,5 +1254,94 @@ class BookingManager
         $gf = new GeneralFunctions();
         $dataTemp = ["email" => $guestEmail, "emailSubject" => $emailSubject, "message" => $html, "emailSuccessfullySent" => "forma.bookingSettings.message.emailSent"];
         $gf->sendEmailMessage($dataTemp);
+    }
+
+
+    public function onlineCheckin(array $data)
+    {
+        $auth = new Authorization();
+        $auth->captcha($data, "BOOKING_ONLINECHECKIN");
+
+        $bookingCode = preg_replace('/[^a-zA-Z0-9]/', '', (string)($data["queryData"]["bookingCode"] ?? ""));
+        $firstName   = trim((string)($data["queryData"]["firstName"] ?? ""));
+        $surname     = trim((string)($data["queryData"]["surname"] ?? ""));
+        $rawContent  = (string)($data["queryData"]["passportFile"]["content"] ?? "");
+
+        if (empty($bookingCode)) {
+            ReturnData::getInstance()->set("Empty or invalid booking access code in onlineCheckin", ReturnType::THROW_EXCEPTION, "", ReturnDirection::LOG);
+        }
+        if (empty($firstName)) {
+            ReturnData::getInstance()->set("Missing guest first name in onlineCheckin", ReturnType::THROW_EXCEPTION, "", ReturnDirection::LOG);
+        }
+        if (empty($surname)) {
+            ReturnData::getInstance()->set("Missing guest surname in onlineCheckin", ReturnType::THROW_EXCEPTION, "", ReturnDirection::LOG);
+        }
+        if (empty($rawContent)) {
+            ReturnData::getInstance()->set("Missing passport file content in onlineCheckin", ReturnType::THROW_EXCEPTION, "", ReturnDirection::LOG);
+        }
+        $passportFile = $data["queryData"]["passportFile"] ?? [];
+        $rawContent = (string)($passportFile["content"] ?? "");
+        if (empty($rawContent)) {
+            ReturnData::getInstance()->set("Missing passport file content in onlineCheckin", ReturnType::THROW_EXCEPTION, "", ReturnDirection::LOG);
+        }
+        $base64Clean = preg_replace('/^data:[^;]+;base64,/', '', $rawContent);
+        $binaryData = base64_decode($base64Clean, true);
+        if ($binaryData === false) {
+            ReturnData::getInstance()->set("Invalid base64 file encoding in onlineCheckin", ReturnType::THROW_EXCEPTION, "", ReturnDirection::LOG);
+        }
+
+        $dataTemp = [];
+        $dataTemp["queryParams"] = [
+            "select" => [
+                "0" => ["action" => "+", "prefix" => "bookings", "columns" => "id,snapshot"],
+            ],
+            "tables" => ["bookings"],
+            "where" => "WHERE JSON_UNQUOTE(JSON_EXTRACT(bookings.snapshot, '$.general.accessCode')) IN ('" . $bookingCode . "')"
+        ];
+        $recordsBookings = DataProvider::getInstance()->read($dataTemp);
+        if (empty($recordsBookings)) {
+            ReturnData::getInstance()->set("Booking not found for access code: " . $bookingCode, ReturnType::THROW_EXCEPTION, "", ReturnDirection::LOG);
+        }
+        $bookingId = (int)$recordsBookings[0]["id"];
+        $dataSnapshot = json_decode($recordsBookings[0]["snapshot"] ?? "{}", true) ?: [];
+        if (!empty($dataSnapshot["files"]["document"])) {
+            ReturnData::getInstance()->set("forma.onlineCheckin.message.success", ReturnType::MESSAGE, "✅ ", ReturnDirection::USER);
+            return;
+        }
+
+
+        $dataSnapshot["guestDocument"] = [
+            "firstName" => trim((string)($data["queryData"]["firstName"] ?? "")),
+            "surname"   => trim((string)($data["queryData"]["surname"] ?? "")),
+            "uploadedAt" => date("Y-m-d H:i:s"),
+        ];
+        $dataSnapshot["files"]["document"] = [
+            "name"    => (string)($passportFile["name"] ?? "passport"),
+            "type"    => (string)($passportFile["type"] ?? "application/octet-stream"),
+            "content" => base64_encode($binaryData),
+        ];
+
+        $jsonSnapshot = json_encode($dataSnapshot, JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR);
+
+        $dataTemp = [
+            "table" => "bookings",
+            "queryData" => ["0" => [
+                "changed" => 3,
+                "id" => $bookingId,
+                "snapshot" => $jsonSnapshot
+            ]]
+        ];
+        DataProvider::getInstance()->save($dataTemp);
+
+        ReturnData::getInstance()->set("forma.onlineCheckin.message.success", ReturnType::MESSAGE, "✅ ", ReturnDirection::USER);
+    }
+
+
+
+    public function onlineCancelBooking(array $data)
+    {
+        $auth = new Authorization();
+        $auth->captcha($data, "BOOKING_ONLINECANCELBOOKING");
+        $this->cancelBooking($data, true);
     }
 }
